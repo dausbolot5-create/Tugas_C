@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediTrack - Sistem Manajemen Apotek Modern & POS Kasir Digital</title>
+  <meta name="description" content="Kelola stok obat, resep dokter, transaksi kasir POS, keuangan, dan karyawan apotek Anda dalam satu dashboard terintegrasi. Mudah, cepat, dan aman.">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Landing Header / Navbar -->
+  <header class="landing-header">
+    <nav class="landing-nav">
+      <div class="brand">
+        <!-- SVG Medicine Cross Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>MediTrack</span>
+      </div>
+      
+      <ul class="nav-links">
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#demo">Preview</a></li>
+        <li><a href="#pricing">Harga</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <a href="login.html" class="btn btn-ghost">Masuk</a>
+        <a href="login.html?register=true" class="btn btn-primary">Mulai Gratis</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="hero-tag">✨ Rekomendasi Apotek Modern Indonesia</span>
+    <h1 class="hero-title">Kelola Apotek Lebih Praktis,<br>Transaksi Kasir Lebih Cepat.</h1>
+    <p class="hero-subtitle">
+      MediTrack adalah platform all-in-one untuk manajemen apotek modern. Integrasikan sistem kasir POS, monitor tanggal kadaluarsa (expired), pencatatan keuangan, hingga shift karyawan dalam satu aplikasi premium.
+    </p>
+    
+    <div class="hero-cta">
+      <a href="login.html?register=true" class="btn btn-primary btn-lg">Coba Gratis 14 Hari</a>
+      <a href="#demo" class="btn btn-secondary btn-lg">Lihat Demo Dashboard</a>
+    </div>
+    
+    <!-- Hero Mockup Image -->
+    <div class="hero-preview" id="demo">
+      <img src="dashboard-preview.jpg" alt="MediTrack Dashboard Preview Screen">
+    </div>
+  </section>
+
+  <!-- Feature Grid Section -->
+  <section class="features" id="fitur">
+    <div class="section-header">
+      <h2>Fitur Unggulan MediTrack</h2>
+      <p>Dirancang khusus untuk memenuhi standar regulasi apotek dan mempermudah operasional harian Anda secara otomatis.</p>
+    </div>
+    
+    <div class="features-grid">
+      <!-- POS Kasir -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3>Kasir POS Super Cepat</h3>
+        <p>Pencarian produk instan, scan barcode otomatis, multi-payment (e-wallet, tunai, kartu), hold & resume transaksi, dan cetak struk/nota digital.</p>
+      </div>
+
+      <!-- Inventory Batch & Expired -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <h3>Monitoring Expired & Batch</h3>
+        <p>Pantau nomor batch obat, rekam masa kadaluarsa (expired monitoring), alert otomatis barang kritis/hampir habis, dan kelola rak gudang terorganisir.</p>
+      </div>
+
+      <!-- Finance & Cash Flow -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3>Keuangan Terintegrasi</h3>
+        <p>Buku kas harian, pencatatan biaya operasional, tagihan utang supplier, piutang pelanggan, jurnal harian, dan laporan laba-rugi otomatis.</p>
+      </div>
+
+      <!-- User Role Shift -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <h3>Multi Role & Shift Karyawan</h3>
+        <p>Akses khusus untuk Owner, Admin, Apoteker, Kasir, dan Gudang. Lengkap dengan sistem manajemen shift closing dan rekam log aktivitas (audit trail).</p>
+      </div>
+
+      <!-- Procurement / Purchase -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        </div>
+        <h3>Perencanaan & Order Pembelian (PO)</h3>
+        <p>Kelola daftar supplier, perencanaan barang kosong (defecta), pembuatan dokumen PO, approval owner, penerimaan barang, dan retur pembelian.</p>
+      </div>
+
+      <!-- Reports & Analytics -->
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <h3>Analisis Pareto ABC & Forecast</h3>
+        <p>Visualisasi produk terlaris, analisis stok mati (dead stock), margin profit, perilaku pelanggan, serta rekomendasi pengadaan obat otomatis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="pricing" style="background-color: #ffffff; padding-bottom: 2rem;">
+    <div class="section-header">
+      <h2>Apa Kata Pengguna Kami?</h2>
+      <p>MediTrack dipercaya oleh apoteker dan pemilik apotek independen di seluruh Indonesia.</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="card" style="padding: 2rem;">
+        <p style="font-style: italic; color: var(--neutral-600); margin-bottom: 1.5rem;">"Sebelum pakai MediTrack, saya pusing sekali memantau obat kadaluarsa dan menghitung stok opname. Sekarang semuanya tercatat rapi, laporan laba-rugi tinggal klik!"</p>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="avatar" style="background-color: var(--primary-100); color: var(--primary-700)">RA</div>
+          <div>
+            <h4 style="font-weight: 700; font-size: 0.9375rem;">Rina Amanda, Apt.</h4>
+            <span style="font-size: 0.75rem; color: var(--neutral-500)">Pemilik Apotek Sehat Farma, Bandung</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card" style="padding: 2rem;">
+        <p style="font-style: italic; color: var(--neutral-600); margin-bottom: 1.5rem;">"Fitur POS Kasirnya super responsif dan support barcode scanner Bluetooth. Shift closing kasir juga terpantau detail, tidak ada lagi selisih uang di laci kasir."</p>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="avatar" style="background-color: var(--success-100); color: var(--success-700)">B</div>
+          <div>
+            <h4 style="font-weight: 700; font-size: 0.9375rem;">Budi Santoso</h4>
+            <span style="font-size: 0.75rem; color: var(--neutral-500)">Apoteker Pengelola, Apotek Prima, Surabaya</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 2rem;">
+        <p style="font-style: italic; color: var(--neutral-600); margin-bottom: 1.5rem;">"Aplikasi ini sangat membantu proyek perkuliahan farmasi kami. UI/UX-nya luar biasa bersih dan gampang dipelajari dibanding software apotek lama yang rumit."</p>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="avatar" style="background-color: var(--warning-100); color: var(--warning-700)">M</div>
+          <div>
+            <h4 style="font-weight: 700; font-size: 0.9375rem;">Muhammad Fikri</h4>
+            <span style="font-size: 0.75rem; color: var(--neutral-500)">Mahasiswa Farmasi, Universitas Airlangga</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing" style="border-top: 1px solid var(--neutral-100);">
+    <div class="section-header">
+      <h2>Paket Layanan Fleksibel</h2>
+      <p>Pilih paket yang paling sesuai dengan skala apotek Anda. Tanpa biaya instalasi tambahan.</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <!-- Starter/Edu Plan -->
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>Edukasi / Starter</h3>
+          <p>Cocok untuk mahasiswa, dosen, atau uji coba apotek mandiri berskala kecil.</p>
+        </div>
+        <div class="price">Rp 0 <span>/ selamanya</span></div>
+        <ul class="pricing-features">
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            1 Gudang & 1 Kasir
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Maks. 500 Data Obat
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Fitur POS & Kasir Standar
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Export Laporan ke Excel
+          </li>
+        </ul>
+        <a href="login.html?register=true" class="btn btn-secondary" style="width: 100%;">Daftar Sekarang</a>
+      </div>
+
+      <!-- Professional Plan (Popular) -->
+      <div class="pricing-card popular">
+        <div class="pricing-header">
+          <h3>MediTrack Pro</h3>
+          <p>Terbaik untuk apotek independen yang butuh fitur monitoring otomatis terlengkap.</p>
+        </div>
+        <div class="price">Rp 249.000 <span>/ bulan</span></div>
+        <ul class="pricing-features">
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Multi-Gudang & Multi-Kasir
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Data Obat Unlimited (Batch & Expired)
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Fitur POS Lengkap & Hold/Resume
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Analisis Pareto ABC & Forecast Laba
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Backup Otomatis Harian ke Cloud
+          </li>
+        </ul>
+        <a href="login.html?register=true" class="btn btn-primary" style="width: 100%;">Coba 14 Hari Gratis</a>
+      </div>
+
+      <!-- Enterprise Plan -->
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>Apotek Group / Klinik</h3>
+          <p>Untuk jaringan apotek waralaba (franchise) dengan banyak cabang.</p>
+        </div>
+        <div class="price">Hubungi Kami</div>
+        <ul class="pricing-features">
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Konsolidasi Data Semua Cabang
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Custom Integrasi API JKN / BPJS
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            SLA Support 24/7 Premium
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+            Dedicated Server & Domain Apotek
+          </li>
+        </ul>
+        <a href="mailto:support@meditrack.id" class="btn btn-secondary" style="width: 100%;">Hubungi Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (Accordions) -->
+  <section class="faq" id="faq">
+    <div class="faq-container">
+      <div class="section-header">
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <p>Temukan jawaban cepat seputar langganan, fitur, dan setup data obat di MediTrack.</p>
+      </div>
+      
+      <!-- FAQ Accordion Items -->
+      <div class="faq-item">
+        <button class="faq-trigger">
+          <span>Bagaimana cara memindahkan data obat lama dari Excel ke MediTrack?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="faq-content">
+          <p>Anda bisa menggunakan fitur import data di menu Master Data. Cukup unduh template Excel yang kami sediakan, isi data obat, kategori, satuan, harga beli, dan harga jual, lalu upload kembali ke sistem. Data akan terimpor secara instan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          <span>Apakah MediTrack mendukung transaksi offline jika internet terputus?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="faq-content">
+          <p>Ya. Halaman POS Kasir MediTrack dirancang dengan local-sync cache. Apabila koneksi internet terputus, kasir tetap bisa menginput belanjaan dan menahan transaksi. Setelah internet aktif kembali, sistem akan otomatis melakukan sinkronisasi data ke cloud server.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          <span>Bagaimana notifikasi atau alert untuk obat yang hampir kadaluarsa (expired)?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="faq-content">
+          <p>Di dashboard utama, terdapat widget khusus "Near Expired monitoring". Sistem akan menandai obat dengan warna kuning jika kurang dari 6 bulan kadaluarsa, dan warna merah jika kurang dari 3 bulan kadaluarsa. Anda juga dapat mendownload Laporan Expired secara harian.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger">
+          <span>Apakah software ini bisa mencetak struk kasir termal ukuran 58mm / 80mm?</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        <div class="faq-content">
+          <p>Sangat bisa. Sistem MediTrack kompatibel dengan printer termal POS biasa dengan koneksi USB maupun Bluetooth. Pada menu Setup Printer, Anda dapat mengatur layout cetak struk (logo apotek, teks footer, info shift kasir, dan detail diskon).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Landing Footer -->
+  <footer class="landing-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>MediTrack</span>
+        </div>
+        <p>Solusi digitalisasi dan automasi operasional apotek modern nomor satu di Indonesia. Membantu pengelolaan stok obat dan penjualan Anda menjadi bebas hambatan.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#fitur">Fitur POS Kasir</a></li>
+          <li><a href="#fitur">Stok Gudang</a></li>
+          <li><a href="#pricing">Harga Langganan</a></li>
+          <li><a href="login.html">Demo Aplikasi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Dukungan</h4>
+        <ul>
+          <li><a href="#faq">Pusat Bantuan</a></li>
+          <li><a href="mailto:support@meditrack.id">Email Support</a></li>
+          <li><a href="#">Dokumentasi API</a></li>
+          <li><a href="#">Update Software</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Hubungi Kami</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat Ketentuan</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 MediTrack Indonesia. Hak Cipta Dilindungi.</p>
+      <p>Proyek Kuliah Semester 2 - Farmasi & Teknologi Informasi</p>
+    </div>
+  </footer>
+
+  <!-- Interactivity for Accordion -->
+  <script>
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const parent = trigger.parentElement;
+        const isActive = parent.classList.contains('active');
+        
+        // Close all faq items first
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('active');
+        });
+        
+        if (!isActive) {
+          parent.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

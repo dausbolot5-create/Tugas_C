@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediTrack Dashboard - Sistem Apotek Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Inline helper style for charts & layout icons */
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+    }
+    .chart-grid {
+      stroke: var(--neutral-100);
+      stroke-width: 1;
+    }
+    .chart-line {
+      stroke: var(--primary-500);
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .chart-area {
+      fill: url(#chart-gradient);
+      opacity: 0.15;
+    }
+    .chart-bar {
+      fill: var(--primary-500);
+      rx: 4;
+    }
+    .grid-pos-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 1.5rem;
+      height: calc(100vh - 120px);
+    }
+    /* Simple notifications badge */
+    .noti-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background-color: var(--danger-500);
+      color: white;
+      font-size: 0.65rem;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 24px; height: 24px; color: var(--primary-500);">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span style="font-weight: 800; color: var(--primary-900);">MediTrack</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <!-- Collapse Icon -->
+          <svg id="sidebarToggleIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item active" id="menu-dashboard" onclick="switchTab('dashboard')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-master" onclick="switchTab('master')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+            </svg>
+            <span>Master Data</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-pos" onclick="switchTab('pos')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span>Penjualan (POS)</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-inventory" onclick="switchTab('inventory')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span>Persediaan / Stok</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-finance" onclick="switchTab('finance')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Keuangan</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-promo" onclick="switchTab('promo')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+            <span>Promo</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-hr" onclick="switchTab('hr')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span>SDM / HR / Shift</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-help" onclick="switchTab('help')">
+          <a class="menu-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span>Bantuan & Support</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- User Info Widget -->
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="userNameText">Apoteker Utama</span>
+          <span class="user-role" id="userRoleText">Admin</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN APP CONTENT VIEW -->
+    <main class="app-main">
+      <!-- TOPBAR -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <span class="page-title" id="pageTitleText">Dashboard Utama</span>
+          <span class="badge badge-success" id="profileApotekText" style="margin-left: 1rem;">Apotek Utama</span>
+        </div>
+        <div class="topbar-right">
+          <!-- Notification Bell -->
+          <button class="topbar-action" style="position: relative;" onclick="toggleNotificationCenter()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 22px; height: 22px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span class="noti-badge" id="notiCount">2</span>
+          </button>
+          
+          <!-- Back to Landing / Logout -->
+          <a href="index.html" class="btn btn-secondary btn-sm" onclick="handleLogout()">Keluar</a>
+        </div>
+      </header>
+
+      <!-- VIEW CONTENT CONTAINER -->
+      <div class="app-content" id="appContentScroll">
+        
+        <!-- -------------------------------------------------------------------
+             1. TAB CONTENT: DASHBOARD
+             ------------------------------------------------------------------- -->
+        <div id="tab-dashboard" class="tab-view">
+          <!-- KPI Cards Row -->
+          <div class="stats-row">
+            <div class="card stat-card">
+              <div class="stat-title">Total Penjualan <span style="color: var(--primary-500);">POS</span></div>
+              <div class="stat-value" id="valTotalSales">Rp 45.289.400</div>
+              <div class="stat-desc up">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="width: 14px; height: 14px;">
+                  <path fill-rule="evenodd" d="M12 3a1 1 0 00-1-1H4a1 1 0 00-1 1v7a1 1 0 002 0V5.414l9.293 9.293a1 1 0 001.414-1.414L6.414 4H11a1 1 0 001-1z" clip-rule="evenodd" />
+                </svg>
+                +12.5% vs bulan lalu
+              </div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-title">Stok Kritis / Habis</div>
+              <div class="stat-value" id="valStockAlerts" style="color: var(--danger-500);">18 Produk</div>
+              <div class="stat-desc">Butuh re-order defecta segera</div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-title">Resep / Pesanan Baru</div>
+              <div class="stat-value" id="valNewOrders">87 Resep</div>
+              <div class="stat-desc">12 Sedang diproses apoteker</div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-title">Pendapatan Bersih</div>
+              <div class="stat-value" id="valNetIncome">Rp 18.720.000</div>
+              <div class="stat-desc up">65% dari target bulan ini</div>
+            </div>
+          </div>
+
+          <!-- Charts & Stock Alerts Row -->
+          <div class="grid-container" style="margin-bottom: 1.5rem;">
+            <!-- Sales Line Chart -->
+            <div class="card" style="grid-column: span 8;">
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Tren Penjualan (Rp) - 26 Hari Terakhir</h3>
+              <div class="chart-container">
+                <svg class="chart-svg" viewBox="0 0 600 240">
+                  <defs>
+                    <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--primary-500)" />
+                      <stop offset="100%" stop-color="var(--primary-50)" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Grid Lines -->
+                  <line class="chart-grid" x1="50" y1="30" x2="570" y2="30" />
+                  <line class="chart-grid" x1="50" y1="90" x2="570" y2="90" />
+                  <line class="chart-grid" x1="50" y1="150" x2="570" y2="150" />
+                  <line class="chart-grid" x1="50" y1="210" x2="570" y2="210" />
+                  
+                  <!-- Area & Line Graph -->
+                  <path class="chart-area" d="M50 210 L50 180 L136 150 L223 180 L310 130 L396 170 L483 110 L570 60 L570 210 Z" />
+                  <path class="chart-line" d="M50 180 L136 150 L223 180 L310 130 L396 170 L483 110 L570 60" />
+                  
+                  <!-- Points -->
+                  <circle cx="50" cy="180" r="4" fill="var(--primary-500)" />
+                  <circle cx="136" cy="150" r="4" fill="var(--primary-500)" />
+                  <circle cx="223" cy="180" r="4" fill="var(--primary-500)" />
+                  <circle cx="310" cy="130" r="4" fill="var(--primary-500)" />
+                  <circle cx="396" cy="170" r="4" fill="var(--primary-500)" />
+                  <circle cx="483" cy="110" r="4" fill="var(--primary-500)" />
+                  <circle cx="570" cy="60" r="4" fill="var(--primary-500)" />
+                  
+                  <!-- Axis Labels -->
+                  <text x="50" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 1</text>
+                  <text x="136" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 5</text>
+                  <text x="223" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 10</text>
+                  <text x="310" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 15</text>
+                  <text x="396" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 20</text>
+                  <text x="483" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 25</text>
+                  <text x="570" y="230" fill="var(--neutral-500)" font-size="10" text-anchor="middle">Okt 26</text>
+                  
+                  <text x="40" y="34" fill="var(--neutral-400)" font-size="10" text-anchor="end">2.0M</text>
+                  <text x="40" y="94" fill="var(--neutral-400)" font-size="10" text-anchor="end">1.5M</text>
+                  <text x="40" y="154" fill="var(--neutral-400)" font-size="10" text-anchor="end">1.0M</text>
+                  <text x="40" y="214" fill="var(--neutral-400)" font-size="10" text-anchor="end">0</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Top Stock Alerts -->
+            <div class="card" style="grid-column: span 4; display: flex; flex-direction: column;">
+              <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Notifikasi Stok Expired & Kritis</h3>
+              <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--neutral-100);">
+                  <div>
+                    <div style="font-size: 0.875rem; font-weight: 600;">Amoxicillin 500mg</div>
+                    <span style="font-size: 0.75rem; color: var(--neutral-500);">Exp: 15 Sep 2026</span>
+                  </div>
+                  <span class="badge badge-warning">Near Expired</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--neutral-100);">
+                  <div>
+                    <div style="font-size: 0.875rem; font-weight: 600;">Paracetamol 650mg</div>
+                    <span style="font-size: 0.75rem; color: var(--neutral-500);">Stok: 5 Tablet (Min: 30)</span>
+                  </div>
+                  <span class="badge badge-danger">Kritis</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--neutral-100);">
+                  <div>
+                    <div style="font-size: 0.875rem; font-weight: 600;">Atorvastatin 20mg</div>
+                    <span style="font-size: 0.75rem; color: var(--neutral-500);">Stok Habis (Gudang A)</span>
+                  </div>
+                  <span class="badge badge-danger">Out of Stock</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                  <div>
+                    <div style="font-size: 0.875rem; font-weight: 600;">Metformin 500mg</div>
+                    <span style="font-size: 0.75rem; color: var(--neutral-500);">Exp: 30 Des 2026</span>
+                  </div>
+                  <span class="badge badge-success">In Stock</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions Table -->
+          <div class="card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Transaksi POS Terakhir</h3>
+            <div class="table-responsive">
+              <table class="app-table">
+                <thead>
+                  <tr>
+                    <th>No. Nota</th>
+                    <th>Waktu / Jam</th>
+                    <th>Kasir</th>
+                    <th>Jenis Pelayanan</th>
+                    <th>Total Belanja</th>
+                    <th>Pembayaran</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tblRecentTransactions">
+                  <tr>
+                    <td><strong>INV-20260627-01</strong></td>
+                    <td>27 Jun 2026 10:45</td>
+                    <td>Andi (Kasir)</td>
+                    <td>Resep Umum</td>
+                    <td>Rp 84.500</td>
+                    <td>Qris (Gopay)</td>
+                    <td><span class="badge badge-success">Selesai</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>INV-20260627-02</strong></td>
+                    <td>27 Jun 2026 10:32</td>
+                    <td>Andi (Kasir)</td>
+                    <td>Bebas / OTC</td>
+                    <td>Rp 32.000</td>
+                    <td>Tunai</td>
+                    <td><span class="badge badge-success">Selesai</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>INV-20260627-03</strong></td>
+                    <td>27 Jun 2026 09:15</td>
+                    <td>Siti (Kasir 2)</td>
+                    <td>BPJS Kesehatan</td>
+                    <td>Rp 120.000</td>
+                    <td>Split Payment</td>
+                    <td><span class="badge badge-success">Selesai</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             2. TAB CONTENT: MASTER DATA (Obat / Produk)
+             ------------------------------------------------------------------- -->
+        <div id="tab-master" class="tab-view" style="display: none;">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+              <div style="display: flex; gap: 0.5rem; width: 100%; max-width: 450px;">
+                <input type="text" id="searchProductInput" class="form-control" placeholder="Cari obat berdasarkan nama, barcode, atau kategori..." oninput="filterMasterProducts()">
+                <select id="filterCategorySelect" class="form-control" style="width: 150px;" onchange="filterMasterProducts()">
+                  <option value="all">Semua Kategori</option>
+                  <option value="Analgesik">Analgesik</option>
+                  <option value="Antibiotik">Antibiotik</option>
+                  <option value="Diabetes">Diabetes</option>
+                  <option value="Vitamin">Vitamin / Suplemen</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="openModal('modalAddProduct')">+ Tambah Obat Baru</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="app-table">
+                <thead>
+                  <tr>
+                    <th>Kode / Barcode</th>
+                    <th>Nama Produk (Dosis)</th>
+                    <th>Kategori</th>
+                    <th>Stok Saat Ini</th>
+                    <th>Harga Beli</th>
+                    <th>Harga Jual</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tblMasterProducts">
+                  <!-- Dynamic Products Insert -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             3. TAB CONTENT: POINT OF SALE (POS Kasir)
+             ------------------------------------------------------------------- -->
+        <div id="tab-pos" class="tab-view" style="display: none;">
+          <div class="grid-pos-layout">
+            <!-- Left Side: Products Grid -->
+            <div class="pos-products">
+              <div class="pos-header">
+                <input type="text" id="posSearchInput" class="form-control" placeholder="Ketik nama obat atau scan barcode..." oninput="filterPOSProducts()">
+                <button class="btn btn-secondary" onclick="alert('Scan Barcode Simulasi: Aktifkan Scanner Bluetooth Anda.')">Scan Barcode</button>
+                <button class="btn btn-ghost" onclick="holdPOSCart()">Hold</button>
+                <button class="btn btn-ghost" id="btnResumePOS" onclick="resumePOSCart()" style="display: none;">Resume (1)</button>
+              </div>
+              <div class="pos-grid-scroll">
+                <div class="pos-grid" id="posGridProducts">
+                  <!-- Dynamic Products Grid -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: POS Shopping Cart -->
+            <div class="pos-cart">
+              <div class="cart-header">
+                <span class="cart-title">Keranjang Belanja</span>
+                <button class="btn btn-danger btn-sm" onclick="clearCart()">Kosongkan</button>
+              </div>
+              
+              <!-- Cart list -->
+              <div class="cart-items" id="posCartItems">
+                <div style="text-align: center; color: var(--neutral-400); margin-top: 4rem;">
+                  Keranjang kosong. Klik produk di sebelah kiri untuk berbelanja.
+                </div>
+              </div>
+
+              <!-- Checkout Summary -->
+              <div class="cart-summary">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="posSummarySubtotal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Pajak (PPN 11%)</span>
+                  <span id="posSummaryPajak">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Diskon / Promo</span>
+                  <input type="text" id="posVoucherCode" placeholder="Kode Kupon" style="width: 100px; font-size: 0.75rem; text-align: right; border: 1px solid var(--neutral-300); border-radius: 4px; padding: 2px;" onchange="applyPOSDiscount()">
+                </div>
+                <div class="summary-row total">
+                  <span>Total Bayar</span>
+                  <span id="posSummaryTotal" style="color: var(--primary-600);">Rp 0</span>
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.75rem; font-size: 1rem;" onclick="openPaymentModal()">Proses Pembayaran</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             4. TAB CONTENT: INVENTORY / PERSEDIAAN
+             ------------------------------------------------------------------- -->
+        <div id="tab-inventory" class="tab-view" style="display: none;">
+          <div class="card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Monitoring Expired & Batch Gudang</h3>
+            <div class="table-responsive">
+              <table class="app-table">
+                <thead>
+                  <tr>
+                    <th>Gudang</th>
+                    <th>Nama Obat</th>
+                    <th>No. Batch</th>
+                    <th>Jumlah Stok</th>
+                    <th>Tgl Kadaluarsa (Expired)</th>
+                    <th>Rak</th>
+                    <th>Status Alert</th>
+                    <th>Aksi Transfer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Gudang Utama Depan</td>
+                    <td><strong>Amoxicillin 500mg (Antibiotik)</strong></td>
+                    <td>BCH-10029-A</td>
+                    <td>145 Tablet</td>
+                    <td>15 Sep 2026</td>
+                    <td>Rak Antibotik A-2</td>
+                    <td><span class="badge badge-warning">Masa Kritis Expired</span></td>
+                    <td><button class="btn btn-secondary btn-sm" onclick="alert('Fitur transfer gudang: Transfer Amoxicillin ke Gudang Belakang.')">Transfer</button></td>
+                  </tr>
+                  <tr>
+                    <td>Gudang Utama Depan</td>
+                    <td><strong>Paracetamol 650mg</strong></td>
+                    <td>BCH-48820-K</td>
+                    <td>5 Tablet</td>
+                    <td>12 Okt 2028</td>
+                    <td>Rak Bebas B-1</td>
+                    <td><span class="badge badge-danger">Hampir Habis</span></td>
+                    <td><button class="btn btn-secondary btn-sm" onclick="alert('Silakan lakukan order pembelian PO.')">Reorder PO</button></td>
+                  </tr>
+                  <tr>
+                    <td>Gudang Belakang</td>
+                    <td><strong>Atorvastatin 20mg</strong></td>
+                    <td>BCH-99302-B</td>
+                    <td>0 Tablet</td>
+                    <td>01 Jun 2026</td>
+                    <td>Rak Kolesterol C-4</td>
+                    <td><span class="badge badge-danger">Out of Stock</span></td>
+                    <td><button class="btn btn-secondary btn-sm" onclick="alert('Silakan ajukan defecta produk.')">Defecta</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             5. TAB CONTENT: KEUANGAN (Daily Closing Book)
+             ------------------------------------------------------------------- -->
+        <div id="tab-finance" class="tab-view" style="display: none;">
+          <div class="stats-row">
+            <div class="card stat-card">
+              <div class="stat-title">Kas Awal Hari Ini</div>
+              <div class="stat-value">Rp 500.000</div>
+              <div class="stat-desc">Di-set dari Onboarding</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-title">Total Biaya/Pengeluaran</div>
+              <div class="stat-value" style="color: var(--danger-500);">Rp 120.000</div>
+              <div class="stat-desc">Biaya kebersihan & plastik obat</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-title">Kas Akhir Laci Kasir</div>
+              <div class="stat-value" style="color: var(--success-500);">Rp 736.500</div>
+              <div class="stat-desc">Kas awal + total penjualan hari ini</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Arus Kas Harian & Biaya Operasional (Buku Kas)</h3>
+            <div class="table-responsive">
+              <table class="app-table">
+                <thead>
+                  <tr>
+                    <th>Tipe Arus Kas</th>
+                    <th>Deskripsi Transaksi</th>
+                    <th>Nominal</th>
+                    <th>Akun Kas/Bank</th>
+                    <th>Waktu Input</th>
+                    <th>Status Posting</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge badge-success">Income</span></td>
+                    <td>Penjualan POS Apotek - Shift 1 Andi</td>
+                    <td>Rp 356.500</td>
+                    <td>Kas Kecil Laci Kasir</td>
+                    <td>27 Jun 2026 11:00</td>
+                    <td><span class="badge badge-neutral">Tersinkronisasi</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-danger">Expense</span></td>
+                    <td>Biaya Pembelian Kantong Plastik Ramah Lingkungan</td>
+                    <td>Rp 50.000</td>
+                    <td>Kas Kecil Laci Kasir</td>
+                    <td>27 Jun 2026 09:30</td>
+                    <td><span class="badge badge-success">Approved</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-danger">Expense</span></td>
+                    <td>Biaya Kebersihan Lingkungan Apotek Bulanan</td>
+                    <td>Rp 70.000</td>
+                    <td>Kas Kecil Laci Kasir</td>
+                    <td>27 Jun 2026 08:00</td>
+                    <td><span class="badge badge-success">Approved</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             6. TAB CONTENT: PROMO (Marketing Campaigns)
+             ------------------------------------------------------------------- -->
+        <div id="tab-promo" class="tab-view" style="display: none;">
+          <div class="card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem;">Daftar Kampanye Promo Apotek</h3>
+            <div class="grid-container">
+              <div class="card card-hover" style="grid-column: span 6;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                  <div>
+                    <span class="badge badge-success" style="margin-bottom: 0.5rem;">Happy Hour Promo</span>
+                    <h4 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem;">Diskon Tebus Murah Vitamin</h4>
+                    <p style="font-size: 0.875rem; color: var(--neutral-500);">Setiap pembelian resep di atas Rp 100rb, tebus Vitamin C seharga Rp 5.000 saja.</p>
+                  </div>
+                  <span style="font-size: 0.8125rem; font-weight: 600; color: var(--neutral-500);">Pukul 13:00 - 15:00</span>
+                </div>
+              </div>
+
+              <div class="card card-hover" style="grid-column: span 6;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                  <div>
+                    <span class="badge badge-warning" style="margin-bottom: 0.5rem;">Buy 1 Get 1</span>
+                    <h4 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem;">Promo Bundling Masker Medis</h4>
+                    <p style="font-size: 0.875rem; color: var(--neutral-500);">Beli 1 box masker medis Sensi, gratis 1 box masker medis standard MediTrack.</p>
+                  </div>
+                  <span style="font-size: 0.8125rem; font-weight: 600; color: var(--neutral-500);">Berakhir dalam 3 hari</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             7. TAB CONTENT: SDM / HR / SHIFT
+             ------------------------------------------------------------------- -->
+        <div id="tab-hr" class="tab-view" style="display: none;">
+          <div class="card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem;">Manajemen Shift & Kehadiran Karyawan</h3>
+            
+            <div class="table-responsive">
+              <table class="app-table">
+                <thead>
+                  <tr>
+                    <th>Nama Staff</th>
+                    <th>Peran (Role)</th>
+                    <th>Jadwal Shift Kerja</th>
+                    <th>Jam Absensi Masuk</th>
+                    <th>Jam Absensi Pulang</th>
+                    <th>Status Presensi</th>
+                    <th>Aksi Log</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Andi Prasetyo</strong></td>
+                    <td>Kasir Utama</td>
+                    <td>Shift 1 (Pagi: 07:00 - 15:00)</td>
+                    <td>06:55 WIB</td>
+                    <td>15:05 WIB</td>
+                    <td><span class="badge badge-success">Hadir Tepat Waktu</span></td>
+                    <td><button class="btn btn-secondary btn-sm" onclick="alert('Log Audit: Andi login menggunakan Device POS-1.')">Audit Log</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Siti Aminah</strong></td>
+                    <td>Apoteker Pengelola</td>
+                    <td>Shift 2 (Sore: 15:00 - 22:00)</td>
+                    <td>--:--</td>
+                    <td>--:--</td>
+                    <td><span class="badge badge-neutral">Belum Masuk Shift</span></td>
+                    <td><button class="btn btn-secondary btn-sm" onclick="alert('Siti dijadwalkan masuk jam 15:00.')">Audit Log</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- -------------------------------------------------------------------
+             8. TAB CONTENT: BANTUAN & SUPPORT
+             ------------------------------------------------------------------- -->
+        <div id="tab-help" class="tab-view" style="display: none;">
+          <div class="card">
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Pusat FAQ & Tiket Bantuan</h3>
+            <p style="font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 1.5rem;">Mengalami kendala sinkronisasi kasir atau printer termal? Kirim tiket langsung ke tim support IT MediTrack.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Tiket support berhasil diajukan! Tim CS IT akan membalas via Email dalam 1 jam.');">
+              <div class="form-group">
+                <label class="form-label" for="helpSubject">Kategori Kendala</label>
+                <select id="helpSubject" class="form-control">
+                  <option value="printer">Printer Termal Tidak Detek</option>
+                  <option value="stock">Stok Opname Selisih / Error</option>
+                  <option value="finance">Input Arus Kas Gagal Sinkron</option>
+                  <option value="general">Lainnya / Saran Fitur Baru</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="helpDesc">Deskripsi Masalah</label>
+                <textarea id="helpDesc" class="form-control" rows="4" placeholder="Detail kendala yang dialami secara lengkap..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Kirim Tiket Support</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- -------------------------------------------------------------------
+       MODAL DIALOG: TAMBAH PRODUK BARU
+       ------------------------------------------------------------------- -->
+  <div class="modal-backdrop" id="modalAddProduct">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Tambah Obat Baru ke Master</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modalAddProduct')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="addProductName">Nama Obat / Dosis</label>
+          <input type="text" id="addProductName" class="form-control" placeholder="Amoxicillin 500mg">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addProductCat">Kategori</label>
+          <select id="addProductCat" class="form-control">
+            <option value="Analgesik">Analgesik</option>
+            <option value="Antibiotik">Antibiotik</option>
+            <option value="Diabetes">Diabetes</option>
+            <option value="Vitamin">Vitamin / Suplemen</option>
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          <div class="form-group">
+            <label class="form-label" for="addProductStock">Jumlah Stok</label>
+            <input type="number" id="addProductStock" class="form-control" value="50">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addProductCode">Kode Barcode / SKU</label>
+            <input type="text" id="addProductCode" class="form-control" placeholder="SKU-8820-X">
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          <div class="form-group">
+            <label class="form-label" for="addProductBuy">Harga Beli (Rp)</label>
+            <input type="number" id="addProductBuy" class="form-control" value="5000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addProductSell">Harga Jual (Rp)</label>
+            <input type="number" id="addProductSell" class="form-control" value="8500">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modalAddProduct')">Batal</button>
+        <button class="btn btn-primary" onclick="saveNewProduct()">Simpan Obat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------------------------
+       MODAL DIALOG: PEMBAYARAN & CETAK STRUK POS
+       ------------------------------------------------------------------- -->
+  <div class="modal-backdrop" id="modalPayment">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Transaksi Berhasil!</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('modalPayment')">X</button>
+      </div>
+      <div class="modal-body" style="background-color: var(--neutral-50); font-family: 'Courier New', Courier, monospace;">
+        <!-- Simulated Thermal Receipt Struk -->
+        <div style="background-color: white; border: 1px solid var(--neutral-200); padding: 1.5rem; border-radius: 4px; box-shadow: var(--shadow-sm); color: #000000; font-size: 0.8125rem;">
+          <div style="text-align: center; margin-bottom: 1rem;">
+            <h4 style="font-weight: 700; margin: 0; font-size: 1rem;" id="receiptApotekName">MEDITRACK APOTEK</h4>
+            <p style="margin: 2px 0;" id="receiptApotekAddress">Surabaya, Indonesia</p>
+            <p style="margin: 2px 0;">HP/Telp: 0812-3456-7890</p>
+            <div style="border-top: 1px dashed #000; margin-top: 0.5rem;"></div>
+          </div>
+          
+          <div style="margin-bottom: 0.75rem;">
+            <p style="margin: 2px 0;">No. Struk: <strong id="receiptInvoiceCode">INV-X1283-A</strong></p>
+            <p style="margin: 2px 0;">Waktu: <span id="receiptTime">27 Jun 2026 11:20</span></p>
+            <p style="margin: 2px 0;">Kasir: Andi (Shift 1)</p>
+            <div style="border-top: 1px dashed #000; margin-top: 0.5rem;"></div>
+          </div>
+
+          <!-- Items list in receipt -->
+          <div id="receiptItems" style="margin-bottom: 0.75rem;">
+            <!-- Receipt rows injected here -->
+          </div>
+
+          <div style="border-top: 1px dashed #000; padding-top: 0.5rem;">
+            <div style="display: flex; justify-content: space-between;">
+              <span>Subtotal:</span>
+              <span id="receiptSubtotal">Rp 0</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>Pajak (PPN 11%):</span>
+              <span id="receiptTax">Rp 0</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9375rem; margin-top: 4px;">
+              <span>TOTAL BAYAR:</span>
+              <span id="receiptTotal">Rp 0</span>
+            </div>
+            <div style="border-top: 1px dashed #000; margin-top: 0.5rem; padding-top: 0.5rem; text-align: center;">
+              <p style="margin: 0; font-weight: 700;">TERIMA KASIH</p>
+              <p style="margin: 0;">Semoga Lekas Sembuh & Sehat Selalu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="alert('Mencetak struk termal via Bluetooth / USB printer...')">Cetak Struk (Printer)</button>
+        <button class="btn btn-primary" onclick="closeModal('modalPayment')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Link -->
+  <script src="app.js"></script>
+</body>
+</html>
